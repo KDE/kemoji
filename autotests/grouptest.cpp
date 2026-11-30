@@ -10,6 +10,7 @@
 #include "group.h"
 
 using namespace KEmoji;
+using namespace Qt::StringLiterals;
 
 class GroupTest : public QObject
 {

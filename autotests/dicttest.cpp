@@ -10,8 +10,11 @@
 
 #include <KEmoji/Category>
 #include <KEmoji/Dict>
+#include <KEmoji/Model>
+#include <KEmoji/SortFilterModel>
 
 using namespace KEmoji;
+using namespace Qt::StringLiterals;
 
 class DictTest : public QObject
 {
@@ -29,7 +32,7 @@ private Q_SLOTS:
     void loadTest();
     void categoriesTest();
     void emojiUsedTest();
-    void customTest();
+    void customCategoryTest();
     void glyphAvailableTest();
 
     void cleanupTestCase();
@@ -162,63 +165,46 @@ void DictTest::emojiUsedTest()
     QCOMPARE(dict.categoryGroup(Categories::Favorite).size(), 5);
 }
 
-void DictTest::customTest()
+void DictTest::customCategoryTest()
 {
     auto &dict = Dict::instance();
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 0);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) == -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), false);
+    const auto category = u"custom"_s;
+    const auto categories = dict.categoryModel();
+    const auto categoryCount = categories->rowCount();
 
-    auto registered = dict.registerCustomEmoji(customImageFile, customEmojiName);
-    QCOMPARE(registered, true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), false);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 1);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0), customEmojiName);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0).source(), customImageFile);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) != -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), true);
+    SortFilterModel model;
 
-    // If we register again it should return true saying the custom already exists
-    // but the group size should still only be 1.
-    registered = dict.registerCustomEmoji(customImageFile, customEmojiName);
-    QCOMPARE(registered, true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), false);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 1);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0), customEmojiName);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0).source(), customImageFile);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) != -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), true);
+    QCOMPARE(dict.registerCustomEmoji(customImageFile, customEmojiName, category), false);
+    QCOMPARE(dict.registerCategory(QString(), u"Custom"_s, u"smiley"_s), false);
+    QCOMPARE(dict.registerCategory(Categories::Smileys, u"Custom"_s, u"smiley"_s), false);
+    QCOMPARE(dict.registerCategory(category, u"Custom"_s, u"smiley"_s), true);
+    QCOMPARE(dict.registerCategory(category, u"Custom"_s, u"smiley"_s), false);
+    QCOMPARE(categories->rowCount(), categoryCount + 1);
+    QCOMPARE(dict.nameForCategory(category), u"Custom"_s);
 
-    auto unregistered = dict.unregisterCustomEmoji(customEmojiName);
-    QCOMPARE(unregistered, true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 0);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) == -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), false);
+    QCOMPARE(dict.registerCustomEmoji(customImageFile, customEmojiName, Categories::All), false);
+    QCOMPARE(dict.registerCustomEmoji(customImageFile, customEmojiName, category), true);
+    QCOMPARE(dict.categoryGroup(category).size(), 1);
+    model.setCurrentCategory(category);
 
-    registered = dict.registerCustomEmoji(localTextFile, customEmojiName);
-    QCOMPARE(registered, false);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 0);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) == -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), false);
+    Model categoryModel;
+    categoryModel.setEmojis(dict.categoryGroup(category));
+    Model recentModel;
+    recentModel.setEmojis(dict.categoryGroup(Categories::Recent));
+    dict.emojiUsed(Emoji(customEmojiName));
+    QCOMPARE(dict.categoryGroup(Categories::Recent).contains(Emoji(customEmojiName)), true);
+    const auto recentCount = recentModel.rowCount();
 
-    registered = dict.registerCustomEmoji(remoteFile, customEmojiName);
-    QCOMPARE(registered, true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), false);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 1);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0), customEmojiName);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).at(0).source(), remoteFile);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) != -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), true);
-
-    unregistered = dict.unregisterCustomEmoji(customEmojiName);
-    QCOMPARE(unregistered, true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).isEmpty(), true);
-    QCOMPARE(dict.categoryGroup(Categories::Custom).size(), 0);
-    QCOMPARE(dict.categoryGroup(Categories::All).indexForEmoji(customEmojiName) == -1, true);
-    QCOMPARE(dict.categories().contains(Categories::Custom), false);
+    QCOMPARE(dict.unregisterCategory(Categories::Smileys), false);
+    QCOMPARE(dict.unregisterCategory(category), true);
+    QCOMPARE(dict.unregisterCategory(category), false);
+    QCOMPARE(categories->rowCount(), categoryCount);
+    QCOMPARE(dict.categoryGroup(category).isEmpty(), true);
+    QCOMPARE(Emoji(customEmojiName).isValid(), false);
+    QCOMPARE(dict.categoryGroup(Categories::All).contains(Emoji(customEmojiName)), false);
+    QCOMPARE(model.currentCategory(), Categories::All);
+    QCOMPARE(categoryModel.rowCount(), 0);
+    QCOMPARE(recentModel.rowCount(), recentCount - 1);
 }
 
 void DictTest::glyphAvailableTest()

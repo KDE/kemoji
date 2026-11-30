@@ -6,6 +6,9 @@
 
 #include "group.h"
 #include "emoji.h"
+#include "group_p.h"
+
+#include <QSet>
 
 using namespace KEmoji;
 
@@ -16,13 +19,7 @@ public:
     {
     }
 
-    GroupPrivate(const GroupPrivate &other)
-        : QSharedData(other)
-        , emojis(other.emojis)
-    {
-    }
-
-    void add(const Emoji &emoji);
+    void add(const QList<Emoji> &newEmojis);
     void remove(const Emoji &emoji);
     void remove(const QString &unicodeOrCustomName);
 
@@ -30,26 +27,35 @@ public:
     std::unordered_map<QString, std::vector<Emoji>::const_iterator> emojiIts;
 
     void reindex();
+
+    GroupNotifier notifier;
 };
 
-void Group::GroupPrivate::add(const Emoji &emoji)
+void Group::GroupPrivate::add(const QList<Emoji> &newEmojis)
 {
-    bool atCpacity = emojis.capacity() - emojiIts.size() <= 1;
-    auto insertIt = emojis.insert(emojis.end(), emoji);
-    if (atCpacity) {
-        reindex();
-    } else {
-        emojiIts.insert({emoji.id(), insertIt});
+    // A group can't contain the same emoji twice.
+    QList<Emoji> added;
+    QSet<QString> addedIds;
+    std::ranges::for_each(newEmojis, [this, &added, &addedIds](const Emoji &emoji) {
+        if (emojiIts.contains(emoji.id()) || addedIds.contains(emoji.id())) {
+            return;
+        }
+        added += emoji;
+        addedIds += emoji.id();
+    });
+    if (added.isEmpty()) {
+        return;
     }
+
+    Q_EMIT notifier.aboutToInsert(emojis.size(), emojis.size() + added.size() - 1);
+    emojis.insert(emojis.end(), added.cbegin(), added.cend());
+    reindex();
+    Q_EMIT notifier.inserted();
 }
 
 void Group::GroupPrivate::remove(const Emoji &emoji)
 {
-    if (!emojiIts.contains(emoji.id())) {
-        return;
-    }
-    emojis.erase(emojiIts.at(emoji.id()));
-    reindex();
+    remove(emoji.id());
 }
 
 void Group::GroupPrivate::remove(const QString &unicodeOrCustomName)
@@ -57,8 +63,11 @@ void Group::GroupPrivate::remove(const QString &unicodeOrCustomName)
     if (!emojiIts.contains(unicodeOrCustomName)) {
         return;
     }
-    emojis.erase(emojiIts.at(unicodeOrCustomName));
+    const auto it = emojiIts.at(unicodeOrCustomName);
+    Q_EMIT notifier.aboutToRemove(std::distance(emojis.cbegin(), it));
+    emojis.erase(it);
     reindex();
+    Q_EMIT notifier.removed();
 }
 
 void Group::GroupPrivate::reindex()
@@ -93,7 +102,12 @@ Group &Group::operator=(const Group &other)
 
 void Group::add(const Emoji &emoji)
 {
-    d->add(emoji);
+    d->add({emoji});
+}
+
+void Group::add(const QList<Emoji> &emojis)
+{
+    d->add(emojis);
 }
 
 void Group::remove(const Emoji &emoji)
@@ -150,8 +164,10 @@ void Group::sort(std::function<bool(const Emoji &, const Emoji &)> comp)
     if (!comp) {
         return;
     }
+    Q_EMIT d->notifier.aboutToReorder();
     std::sort(d->emojis.rbegin(), d->emojis.rend(), comp);
     d->reindex();
+    Q_EMIT d->notifier.reordered();
 }
 
 bool Group::isEmpty() const
@@ -164,4 +180,15 @@ bool Group::operator==(const Group &right) const
     return d->emojis == right.d->emojis;
 }
 
+GroupNotifier *Group::notifier() const
+{
+    return &d->notifier;
+}
+
+bool Group::sharesDataWith(const Group &other) const
+{
+    return d == other.d;
+}
+
 #include "moc_group.cpp"
+#include "moc_group_p.cpp"

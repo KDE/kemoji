@@ -9,6 +9,7 @@
 #include "dict.h"
 #include "emoji.h"
 #include "group.h"
+#include "group_p.h"
 #include "tones.h"
 
 using namespace KEmoji;
@@ -16,6 +17,7 @@ using namespace KEmoji;
 Model::Model(QObject *parent)
     : QAbstractListModel(parent)
 {
+    connectToGroup();
 }
 
 const Group &Model::emojis() const
@@ -25,13 +27,49 @@ const Group &Model::emojis() const
 
 void Model::setEmojis(const Group &emojis)
 {
-    if (emojis == m_emojis) {
+    // Compare the data rather than the contents, we need to follow changes to the new group.
+    if (emojis.sharesDataWith(m_emojis)) {
         return;
     }
-    m_emojis = emojis;
     beginResetModel();
+    m_emojis.notifier()->disconnect(this);
+    m_emojis = emojis;
+    connectToGroup();
     endResetModel();
     Q_EMIT emojisChanged();
+}
+
+void Model::connectToGroup()
+{
+    const auto notifier = m_emojis.notifier();
+    connect(notifier, &GroupNotifier::aboutToInsert, this, [this](qsizetype first, qsizetype last) {
+        beginInsertRows({}, first, last);
+    });
+    connect(notifier, &GroupNotifier::inserted, this, [this]() {
+        endInsertRows();
+    });
+    connect(notifier, &GroupNotifier::aboutToRemove, this, [this](qsizetype row) {
+        beginRemoveRows({}, row, row);
+    });
+    connect(notifier, &GroupNotifier::removed, this, [this]() {
+        endRemoveRows();
+    });
+    connect(notifier, &GroupNotifier::aboutToReorder, this, [this]() {
+        Q_EMIT layoutAboutToBeChanged({}, QAbstractItemModel::VerticalSortHint);
+        m_reorderedIndexes = persistentIndexList();
+        m_reorderedEmojis.clear();
+        for (const auto &index : std::as_const(m_reorderedIndexes)) {
+            m_reorderedEmojis.append(m_emojis.at(index.row()));
+        }
+    });
+    connect(notifier, &GroupNotifier::reordered, this, [this]() {
+        QModelIndexList newIndexes;
+        for (const auto &emoji : std::as_const(m_reorderedEmojis)) {
+            newIndexes.append(index(m_emojis.indexForEmoji(emoji)));
+        }
+        changePersistentIndexList(m_reorderedIndexes, newIndexes);
+        Q_EMIT layoutChanged({}, QAbstractItemModel::VerticalSortHint);
+    });
 }
 
 QVariant Model::data(const QModelIndex &index, int role) const

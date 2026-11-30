@@ -12,6 +12,7 @@
 #include "model.h"
 
 using namespace KEmoji;
+using namespace Qt::StringLiterals;
 
 class ModelTest : public QObject
 {

@@ -99,7 +99,7 @@ GridView {
     Kirigami.PlaceholderMessage {
         // Use the model actually set on the view which may not be the default one
         readonly property KEmoji.SortFilterModel filterModel: root.model as KEmoji.SortFilterModel
-        readonly property int currentCategory: filterModel ? filterModel.currentCategory : KEmoji.Categories.All
+        readonly property string currentCategory: filterModel ? filterModel.currentCategory : KEmoji.Categories.All
 
         anchors.centerIn: parent
         width: parent.width - (Kirigami.Units.largeSpacing * 8)

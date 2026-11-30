@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <QList>
 #include <QMetaObject>
 #include <QSharedDataPointer>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -15,6 +16,7 @@
 namespace KEmoji
 {
 class Emoji;
+class GroupNotifier;
 
 /*!
  * \class KEmoji::Group
@@ -25,6 +27,10 @@ class Emoji;
  * Emojis can be grouped for any reason but a common examples include:
  *  - supporting the relationship between an emoji and its tones.
  *  - grouping emojis by category.
+ *
+ * Copies of a group share their data, so a change made through one of them is
+ * visible in all of them. A \c KEmoji::Model showing the group is updated
+ * accordingly.
  */
 class KEMOJI_EXPORT Group
 {
@@ -52,6 +58,16 @@ public:
      * \sa KEmoji::Emoji
      */
     void add(const Emoji &emoji);
+
+    /*!
+     * \brief Add all the given \c KEmoji::Emoji to the group.
+     *
+     * Prefer this over adding many emojis one by one, as models showing the group
+     * are only updated once.
+     *
+     * \sa KEmoji::Emoji
+     */
+    void add(const QList<Emoji> &emojis);
 
     /*!
      * \brief Add the given \c KEmoji::Emoji from the group.
@@ -119,6 +135,11 @@ public:
     bool operator==(const Group &right) const;
 
 private:
+    friend class Model;
+
+    GroupNotifier *notifier() const;
+    bool sharesDataWith(const Group &other) const;
+
     class GroupPrivate;
     QExplicitlySharedDataPointer<GroupPrivate> d;
 };

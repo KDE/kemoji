@@ -84,12 +84,12 @@ Kirigami.ApplicationWindow {
             id: instantiator
             model: KEmoji.Dict.categoryModel
             delegate: QQC2.Action {
-                required property int modelData
-                KEmoji.Category.category: modelData
+                required property string categoryId
+                KEmoji.Category.category: categoryId
                 text: KEmoji.Category.name
                 icon.name: KEmoji.Category.iconName
-                checked: categoryPage.model.currentCategory === modelData
-                onTriggered: categoryPage.model.currentCategory = modelData
+                checked: categoryPage.model.currentCategory === categoryId
+                onTriggered: categoryPage.model.currentCategory = categoryId
             }
 
             onObjectAdded: (index, object) => {

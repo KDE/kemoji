@@ -42,7 +42,7 @@ QQC2.Control {
 
       \sa KEmoji::Categories::Category
      */
-    required property int category
+    required property string category
 
     /*!
       \brief Emitted when a delegate is clicked.

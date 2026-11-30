@@ -18,6 +18,7 @@
 #include "emojidata_p.h"
 
 using namespace KEmoji;
+using namespace Qt::StringLiterals;
 
 namespace
 {
@@ -95,7 +96,7 @@ QStringList Emoji::altNames() const
     return isValid() ? d->altNames : QStringList();
 }
 
-Categories::Category Emoji::category() const
+Categories::Id Emoji::category() const
 {
     return isValid() ? d->category : Categories::None;
 }

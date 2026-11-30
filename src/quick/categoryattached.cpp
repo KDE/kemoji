@@ -5,7 +5,9 @@
  */
 
 #include "categoryattached.h"
+#include "dict.h"
 
+using namespace KEmoji;
 using namespace KEmoji::Categories;
 
 CategoryAttached::CategoryAttached(QObject *parent)
@@ -13,12 +15,12 @@ CategoryAttached::CategoryAttached(QObject *parent)
 {
 }
 
-Category CategoryAttached::category() const
+Categories::Id CategoryAttached::category() const
 {
     return m_category;
 }
 
-void CategoryAttached::setCategory(Category category)
+void CategoryAttached::setCategory(Categories::Id category)
 {
     if (m_category == category) {
         return;
@@ -29,12 +31,12 @@ void CategoryAttached::setCategory(Category category)
 
 QString CategoryAttached::name() const
 {
-    return nameStringForCategory(m_category);
+    return Dict::instance().nameForCategory(m_category);
 }
 
 QString CategoryAttached::iconName() const
 {
-    return iconNameForCategory(m_category);
+    return Dict::instance().iconNameForCategory(m_category);
 }
 
 CategoryAttached *CategoryAttached::qmlAttachedProperties(QObject *object)

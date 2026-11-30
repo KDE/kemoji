@@ -7,8 +7,8 @@
 
 #pragma once
 
+#include <QAbstractListModel>
 #include <QObject>
-#include <QRangeModelAdapter>
 
 #include "category.h"
 #include "kemoji_export.h"
@@ -18,6 +18,42 @@
 
 namespace KEmoji
 {
+
+struct CategoryData {
+    Categories::Id id;
+    QString name;
+    QString icon;
+    Categories::CategoryType type;
+};
+
+class CategoriesModel : public QAbstractListModel
+{
+    Q_OBJECT
+
+    using QAbstractListModel::QAbstractListModel;
+
+public:
+    enum Roles {
+        NameRole = Qt::DisplayRole,
+        IdRole = Qt::UserRole + 1,
+        IconNameRole,
+        TypeRole,
+    };
+    Q_ENUM(Roles)
+
+    int rowCount(const QModelIndex &parent = {}) const override;
+    QVariant data(const QModelIndex &index, int role) const override;
+    QHash<int, QByteArray> roleNames() const override;
+
+    void addCategory(const CategoryData &data);
+    CategoryData category(const Categories::Id &id) const;
+    void removeCategory(const Categories::Id &id);
+    bool hasCategory(const Categories::Id &id) const;
+
+private:
+    QList<CategoryData> m_categories;
+};
+
 /*!
  * \class KEmoji::Dict
  * \inmodule KEmoji
@@ -49,6 +85,18 @@ namespace KEmoji
 class KEMOJI_EXPORT Dict : public QObject
 {
     Q_OBJECT
+
+    /*!
+     * \property KEmoji::Dict::emojis
+     * \brief The full list of \c KEmoji::Emoji.
+     */
+    Q_PROPERTY(KEmoji::Group emojis READ emojis CONSTANT)
+
+    /*!
+     * \property KEmoji::Dict::categoryModel
+     * \brief A model containing all categories in use.
+     */
+    Q_PROPERTY(QAbstractListModel *categoryModel READ categoryModel CONSTANT)
 
 public:
     static Dict &instance();
@@ -87,16 +135,16 @@ public:
      *
      * \sa KEmoji::Emoji, QFont
      */
-    [[nodiscard]] bool emojiSupportedByFont(const Emoji &emoji, const QFont &font) const;
+    Q_INVOKABLE [[nodiscard]] bool emojiSupportedByFont(const Emoji &emoji, const QFont &font) const;
 
-    /*!
-     * \brief Return the full list of \c KEmoji::Categories::Category in use.
-     *
-     * The list represents all the categories currently available.
-     *
-     * \sa KEmoji::Categories::Category
-     */
-    [[nodiscard]] const QList<Categories::Category> &categories() const;
+    // /*!
+    //  * \brief Return the full list of \c KEmoji::Categories::Category in use.
+    //  *
+    //  * The list represents all the categories currently available.
+    //  *
+    //  * \sa KEmoji::Categories::Category
+    //  */
+    // [[nodiscard]] const QList<CategoryData> &categories() const;
 
     /*!
      * \brief Return a \c QRangeModel containing all \c KEmoji::Categories::Category in use.
@@ -105,14 +153,14 @@ public:
      *
      * \sa KEmoji::Categories::Category, QRangeModel
      */
-    [[nodiscard]] QRangeModel *categoryModel() const;
+    [[nodiscard]] QAbstractListModel *categoryModel() const;
 
     /*!
      * \brief Returns a \c KEmoji::EmojiGroup for the given \c KEmoji::Categories::Category.
      *
      * \sa KEmoji::EmojiGroup, KEmoji::Categories::Category
      */
-    const Group categoryGroup(Categories::Category category) const;
+    Q_INVOKABLE const Group categoryGroup(Categories::Id category) const;
 
     /*!
      * \brief Whether the given \c KEmoji::Emoji is a recent emoji.
@@ -162,41 +210,77 @@ public:
      *
      * \sa KEmoji::Emoji
      */
-    void emojiUsed(const Emoji &emoji);
+    Q_INVOKABLE void emojiUsed(const Emoji &emoji);
+
+    /*!
+     * \brief Register a custom category.
+     *
+     * Categories are not stored, they have to be registered on each start.
+     *
+     * \param id The unique id of the category.
+     * \param name The user visible name of the category.
+     * \param iconName The icon name of the category.
+     *
+     * Returns \c false if the id is empty or already in use.
+     */
+    Q_INVOKABLE bool registerCategory(const Categories::Id &id, const QString &name, const QString &iconName);
+
+    /*!
+     * \brief Unregister a custom category.
+     *
+     * All custom emojis in the category are unregistered as well.
+     *
+     * Returns \c false if there is no custom category with the given id. The
+     * standard categories cannot be unregistered.
+     */
+    Q_INVOKABLE bool unregisterCategory(const Categories::Id &id);
 
     /*!
      * \brief Register a custom emoji.
      *
      * The source \c QUrl and name must be registered before they will be recognized.
      *
-     * \param source The \c QUrl of the image containing the custom emoji. This must
-     * be a local file.
+     * \param source The \c QUrl of the image containing the custom emoji. Any URL
+     * is accepted, it is up to the client to be able to load it, e.g. using an image
+     * provider. Local files have to be images.
      * \param name The name of the custom emoji as a \c QString.
+     * \param category The id of the category this emoji should be added to. Must be registered before, if it's not a standard one.
+     * \c All, \c Recent and \c Favorite are not allowed.
      *
      * \warning Custom Emojis must not share a name with any existing emoji. If they do
      * there will be a clash and anytime the name is set of the unicode emoji it will
      * be overridden by the custom version.
      */
-    bool registerCustomEmoji(const QUrl &source, const QString &name);
+    Q_INVOKABLE bool registerCustomEmoji(const QUrl &source, const QString &name, Categories::Id category);
 
     /*!
      * \brief Unregister a custom emoji.
      *
-     * If the given name is a registered custom emoji it is removed from the list and
-     * can no longer be used.
+     * If the given name is a registered custom emoji it is removed from all groups
+     * of the dictionary and can no longer be used.
      *
      * \warning All existing custom emojis with the unregistered name will still
      * be valid as they are populated the protections only exist on \c KEmoji::Emoji
      * creation. The user must manage existing custom emoji instances.
      */
-    bool unregisterCustomEmoji(const QString &name);
+    Q_INVOKABLE bool unregisterCustomEmoji(const QString &name);
 
     /*!
      * \brief Clear the emoji usage history.
      *
      * This will leave recent and favorite emojis empty.
      */
-    void clearHistory();
+    Q_INVOKABLE void clearHistory();
+
+    /*!
+     * \brief Return the name of the given category.
+     */
+    QString nameForCategory(Categories::Id category);
+
+    /*!
+     * \brief Return the icon of the given category.
+     */
+    QString iconNameForCategory(Categories::Id category);
 
 Q_SIGNALS:
     /*!
@@ -212,15 +296,7 @@ Q_SIGNALS:
      * The categories list contains all categories from which an emoji was added
      * or removed.
      */
-    void emojisChanged(QList<Categories::Category> categorys);
-
-    /*!
-     * \brief Emitted whenever the available categories are changed.
-     *
-     * This signal will be emitted only once at the end of a load not for every added
-     * category.
-     */
-    void categoriesChanged();
+    void emojisChanged(QList<Categories::Id> categorys);
 
     /*!
      * \brief Emitted whenever the emoji is history is changed.
@@ -233,10 +309,8 @@ private:
     void addEmojisToCategories(QStringList emojis);
     void addEmojiToRecentFavorite(QStringList emojis);
     std::unordered_map<QString, Group> m_variantGroups;
-    std::unordered_map<Categories::Category, Group> m_categoryGroups;
-    QList<Categories::Category> m_categories;
-    using CategoryAdapter = decltype(QRangeModelAdapter(&m_categories));
-    CategoryAdapter m_categoryModelAdapter;
+    std::unordered_map<Categories::Id, Group> m_categoryGroups;
+    CategoriesModel *m_categoriesModel;
 };
 
 }

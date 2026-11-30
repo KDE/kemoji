@@ -42,6 +42,8 @@ void EmojiTest::initTestCase()
     while (dict.loading()) {
         QVERIFY(spy.wait(5000));
     }
+
+    QVERIFY(Dict::instance().registerCategory(u"custom"_s, u"Custom"_s, u"smiley"_s));
 }
 
 void EmojiTest::empty()
@@ -130,7 +132,7 @@ void EmojiTest::customTest()
     QCOMPARE(emoji.toString(), u"�"_s);
     QCOMPARE(emoji.toString(Qt::RichText), u"�"_s);
 
-    const auto registered = Dict::instance().registerCustomEmoji(customImageFile, customEmojiName);
+    const auto registered = Dict::instance().registerCustomEmoji(customImageFile, customEmojiName, u"custom"_s);
     QCOMPARE(registered, true);
     emoji = Emoji(customEmojiName);
 
@@ -144,7 +146,7 @@ void EmojiTest::customTest()
     QCOMPARE(emoji.name(), customEmojiName);
     QCOMPARE(emoji.fallbackName(), QString());
     QCOMPARE(emoji.altNames(), QStringList());
-    QCOMPARE(emoji.category(), Categories::Custom);
+    QCOMPARE(emoji.category(), u"custom"_s);
     QCOMPARE(emoji.toString(), u"�"_s);
     const auto fontInfo = QFontInfo(QFont());
     QCOMPARE(emoji.toString(Qt::RichText),
@@ -167,7 +169,7 @@ void EmojiTest::equalityTest()
     emoji2 = Emoji(u"🤠"_s);
     QCOMPARE(emoji1 == emoji2, false);
 
-    const auto registered = Dict::instance().registerCustomEmoji(customImageFile, customEmojiName);
+    const auto registered = Dict::instance().registerCustomEmoji(customImageFile, customEmojiName, u"custom"_s);
     QCOMPARE(registered, true);
     emoji1 = Emoji(customEmojiName);
     emoji2 = Emoji(customEmojiName);

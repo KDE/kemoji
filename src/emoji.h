@@ -36,9 +36,11 @@ class EmojiPrivate;
  * than 1 emoji or adding other character will result in the input being rejected
  * and the Emoji being invalid.
  *
- * A custom emoji is specified by a name and URL to a local file (remote files are rejected).
+ * A custom emoji is specified by a name and a source URL. Any URL is accepted, it is
+ * up to the client to be able to load it, e.g. using an image provider. Local files
+ * have to be images.
  * The \c Emoji::toString() method will then produce a string with an \c <img> tag with
- * the hRef set to the local URL if the textFormat is set to \c Qt::TextFormat::RichText.
+ * the src set to the source URL if the textFormat is set to \c Qt::TextFormat::RichText.
  *
  * \note While this class can have its values modified it is designed to act as a
  * value type from QML so only supports reading in QML.
@@ -100,7 +102,13 @@ class KEMOJI_EXPORT Emoji
      *
      * Empty if \c KEmoji::Emoji::isValid() is \c false.
      */
-    Q_PROPERTY(KEmoji::Categories::Category category READ category)
+    Q_PROPERTY(KEmoji::Categories::Id category READ category)
+
+    /*!
+     * \property KEmoji::Emoji::isCustom
+     * \brief Whether the \c KEmoji::Emoji represents a valid custom emoji.
+     */
+    Q_PROPERTY(bool isCustom READ isCustom CONSTANT)
 
 public:
     Emoji();
@@ -127,7 +135,7 @@ public:
      * \brief Whether the \c KEmoji::Emoji is valid.
      *
      * A \c KEmoji::Emoji is valid if it contains either exactly 1 unicode emoji
-     * or a \c QUrl to a local file.
+     * or a valid source \c QUrl.
      */
     bool isValid() const;
 
@@ -144,7 +152,7 @@ public:
     QString name() const;
     QString fallbackName() const;
     QStringList altNames() const;
-    Categories::Category category() const;
+    Categories::Id category() const;
 
     /*!
      * \brief Return a string representation that can be added to a text component.

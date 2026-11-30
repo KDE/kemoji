@@ -74,7 +74,7 @@ QQC2.ItemDelegate {
     }
 
     contentItem: Loader {
-        sourceComponent: root.emoji.category === KEmoji.Categories.Custom ? innerImage : innerLabel
+        sourceComponent: root.emoji.isCustom ? innerImage : innerLabel
 
         Kirigami.Icon {
             anchors.bottom: parent.bottom

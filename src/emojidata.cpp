@@ -7,7 +7,6 @@
 #include "category.h"
 #include "emojidata_p.h"
 
-#include <QCoreApplication>
 #include <QFile>
 #include <QLocale>
 #include <QMimeDatabase>
@@ -30,7 +29,6 @@ constexpr QDataStream::Version VERSION1 = QDataStream::Qt_6_10;
 constexpr auto OrganizationKey = "KDE"_L1;
 constexpr auto KEmojiKey = "KEmoji"_L1;
 constexpr auto RecentEmojiKey = "recentEmojis"_L1;
-constexpr auto CustomEmojiKey = "customEmojis"_L1;
 
 constexpr int MinFavorite = 5;
 }
@@ -49,7 +47,6 @@ EmojiData::EmojiData(QObject *parent)
     });
     Q_EMIT emojiHistoryChanged(m_recent);
 
-    loadCustom();
     m_loading = true;
     Q_EMIT loadingChanged();
     QFuture<void> future = QtConcurrent::run(&EmojiData::load, this).then([this]() {
@@ -224,32 +221,44 @@ void EmojiData::loadDict(const QString &path)
         foundEmoji->unicode = unicode;
         qint32 categoryInt;
         stream >> foundEmoji->unqualifiedUnicode >> foundEmoji->name >> categoryInt >> foundEmoji->altNames;
-        foundEmoji->category = static_cast<Categories::Category>(categoryInt);
+        Categories::Id category = Categories::None;
+        // Numbers must match the Categories enum in data/update-emoji-data.py
+        switch (categoryInt) {
+        case 5:
+            category = Categories::Smileys;
+            break;
+        case 6:
+            category = Categories::People;
+            break;
+        case 7:
+            category = Categories::Animals;
+            break;
+        case 8:
+            category = Categories::Food;
+            break;
+        case 9:
+            category = Categories::Travel;
+            break;
+        case 10:
+            category = Categories::Activities;
+            break;
+        case 11:
+            category = Categories::Objects;
+            break;
+        case 12:
+            category = Categories::Symbols;
+            break;
+        case 13:
+            category = Categories::Flags;
+            break;
+        }
+        foundEmoji->category = category;
         if (!hasEmoji) {
             m_data[foundEmoji->unicode] = foundEmoji;
         }
         addedEmojis += foundEmoji->unicode;
         --length;
     }
-    Q_EMIT emojisAdded(addedEmojis);
-}
-
-void EmojiData::loadCustom()
-{
-    QStringList addedEmojis;
-    QSettings settings(OrganizationKey, KEmojiKey);
-    auto size = settings.beginReadArray("%1-%2"_L1.arg(CustomEmojiKey, QCoreApplication::applicationName()));
-    for (qsizetype i = 0; i < size; ++i) {
-        settings.setArrayIndex(i);
-        const auto name = settings.value("name").toString();
-        auto newEmoji = m_data.insert(name, QExplicitlySharedDataPointer(new EmojiPrivate));
-        newEmoji->data()->name = name;
-        newEmoji->data()->source = settings.value("source").toUrl();
-        newEmoji->data()->category = Categories::Custom;
-        addedEmojis += name;
-    }
-    settings.endArray();
-
     Q_EMIT emojisAdded(addedEmojis);
 }
 
@@ -267,7 +276,7 @@ bool EmojiData::validCustomSource(const QUrl &source)
     return true;
 }
 
-bool EmojiData::registerCustomEmoji(const QUrl &source, const QString &name)
+bool EmojiData::registerCustomEmoji(const QUrl &source, const QString &name, Categories::Id category)
 {
     if (!validCustomSource(source) || name.isEmpty()) {
         return false;
@@ -279,17 +288,8 @@ bool EmojiData::registerCustomEmoji(const QUrl &source, const QString &name)
     auto newEmoji = m_data.insert(name, QExplicitlySharedDataPointer(new EmojiPrivate));
     newEmoji->data()->name = name;
     newEmoji->data()->source = source;
-    newEmoji->data()->category = Categories::Custom;
+    newEmoji->data()->category = category;
 
-    QSettings settings(OrganizationKey, KEmojiKey);
-    const auto setting = "%1-%2"_L1.arg(CustomEmojiKey, QCoreApplication::applicationName());
-    auto size = settings.beginReadArray("%1-%2"_L1.arg(CustomEmojiKey, QCoreApplication::applicationName()));
-    settings.endArray();
-    settings.beginWriteArray(setting);
-    settings.setArrayIndex(size);
-    settings.setValue("name", name);
-    settings.setValue("source", source);
-    settings.endArray();
     Q_EMIT emojisAdded({name});
     return true;
 }
@@ -305,26 +305,6 @@ bool EmojiData::unregisterCustomEmoji(const QString &name)
     }
     m_data.remove(name);
 
-    QHash<QString, QUrl> customData;
-    QSettings settings(OrganizationKey, KEmojiKey);
-    const auto setting = "%1-%2"_L1.arg(CustomEmojiKey, QCoreApplication::applicationName());
-    auto size = settings.beginReadArray(setting);
-    for (qsizetype i = 0; i < size; ++i) {
-        settings.setArrayIndex(i);
-        customData[settings.value("name").toString()] = settings.value("source").toUrl();
-    }
-    settings.endArray();
-    settings.remove(setting);
-
-    customData.remove(name);
-    settings.beginWriteArray(setting);
-    for (qsizetype i = 0; i < customData.keys().size(); ++i) {
-        settings.setArrayIndex(i);
-        settings.setValue("name", customData.keys()[i]);
-        settings.setValue("source", customData[customData.keys()[i]]);
-    }
-    settings.endArray();
-    Q_EMIT emojisRemoved({name});
     return true;
 }
 

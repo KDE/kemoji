@@ -74,7 +74,7 @@ class KEMOJI_EXPORT SortFilterModel : public QSortFilterProxyModel
      *
      * \sa KEmoji::Categories::Category
      */
-    Q_PROPERTY(KEmoji::Categories::Category currentCategory READ currentCategory WRITE setCurrentCategory NOTIFY categoryChanged)
+    Q_PROPERTY(KEmoji::Categories::Id currentCategory READ currentCategory WRITE setCurrentCategory NOTIFY categoryChanged)
 
     /*!
      * \property KEmoji::SortFilterModel::toneFilter
@@ -140,14 +140,16 @@ public:
 
     explicit SortFilterModel(QObject *parent = nullptr);
 
+    void setSourceModel(QAbstractItemModel *sourceModel) override;
+
     SortConditions sortConditions() const;
     void setSortConditions(SortConditions sortConditions);
 
     QString searchText() const;
     void setSearchText(const QString &searchText);
 
-    Categories::Category currentCategory() const;
-    void setCurrentCategory(Categories::Category category);
+    Categories::Id currentCategory() const;
+    void setCurrentCategory(Categories::Id category);
 
     Tones::Tone toneFilter() const;
     void setToneFilter(Tones::Tone toneFilter);
@@ -171,10 +173,11 @@ private:
     QString m_searchText;
     std::vector<QStringView> m_searchTextParts;
 
-    Categories::Category m_currentCategory;
+    Categories::Id m_currentCategory;
     Tones::Tone m_toneFilter = Tones::Neutral;
     bool m_showUnsupportedEmojis = false;
     QFont m_currentFont = {};
+    QMetaObject::Connection m_rowsInsertedConnection;
 
     bool lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const override;
     bool filterAcceptsRow(int source_row, const QModelIndex &source_parent) const override;

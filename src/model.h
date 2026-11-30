@@ -9,6 +9,7 @@
 #include <QAbstractListModel>
 #include <QtQmlIntegration/qqmlintegration.h>
 
+#include "emoji.h"
 #include "group.h"
 #include "kemoji_export.h"
 
@@ -92,6 +93,10 @@ Q_SIGNALS:
     void emojisChanged();
 
 private:
+    void connectToGroup();
+
     Group m_emojis;
+    QModelIndexList m_reorderedIndexes;
+    QList<Emoji> m_reorderedEmojis;
 };
 }

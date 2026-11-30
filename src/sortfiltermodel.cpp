@@ -18,11 +18,12 @@ using namespace KEmoji;
 SortFilterModel::SortFilterModel(QObject *parent)
     : QSortFilterProxyModel(parent)
     , m_sortConditions(SortCondition::NewRow | SortCondition::PropertyChange)
-    , m_currentCategory(Categories::Category::All)
+    , m_currentCategory(Categories::All)
 {
     sort(0);
-    connect(&Dict::instance(), &Dict::categoriesChanged, this, [this]() {
-        if (!Dict::instance().categories().contains(m_currentCategory)) {
+    const auto categories = Dict::instance().categoryModel();
+    connect(categories, &QAbstractItemModel::rowsRemoved, this, [this, categories]() {
+        if (categories->match(categories->index(0, 0), CategoriesModel::IdRole, m_currentCategory, 1, Qt::MatchExactly).isEmpty()) {
             setCurrentCategory(Categories::All);
         }
     });
@@ -35,13 +36,20 @@ SortFilterModel::SortFilterModel(QObject *parent)
         endFilterChange(QSortFilterProxyModel::Direction::Rows);
     });
     connect(this, &SortFilterModel::sourceModelChanged, this, &SortFilterModel::invalidate);
-    connect(this, &SortFilterModel::sourceModelChanged, this, [this]() {
-        if (sourceModel()) {
-            connect(sourceModel(), &QAbstractItemModel::rowsInserted, this, [this]() {
-                if (m_sortConditions.testFlag(SortCondition::NewRow)) {
-                    invalidate();
-                }
-            });
+}
+
+void SortFilterModel::setSourceModel(QAbstractItemModel *newSourceModel)
+{
+    disconnect(m_rowsInsertedConnection);
+    QSortFilterProxyModel::setSourceModel(newSourceModel);
+    if (!newSourceModel) {
+        return;
+    }
+    // This has to be connected after the base class, invalidating before it has
+    // handled the new rows would add them twice.
+    m_rowsInsertedConnection = connect(newSourceModel, &QAbstractItemModel::rowsInserted, this, [this]() {
+        if (m_sortConditions.testFlag(SortCondition::NewRow)) {
+            invalidate();
         }
     });
 }
@@ -79,12 +87,12 @@ void SortFilterModel::setSearchText(const QString &searchText)
     Q_EMIT searchTextChanged();
 }
 
-Categories::Category SortFilterModel::currentCategory() const
+Categories::Id SortFilterModel::currentCategory() const
 {
     return m_currentCategory;
 }
 
-void SortFilterModel::setCurrentCategory(Categories::Category category)
+void SortFilterModel::setCurrentCategory(Categories::Id category)
 {
     if (category == m_currentCategory) {
         return;
@@ -190,8 +198,7 @@ bool SortFilterModel::filterAcceptsRow(int source_row, const QModelIndex &source
     }
 
     const auto emoji = idx.data(Model::EmojiRole).view<Emoji>();
-    if (emoji.category() != Categories::Custom && !m_showUnsupportedEmojis && !KUnicode::unicodeSupportedByFont(emoji.unicode(), m_currentFont)
-        && m_currentFont != QFont()) {
+    if (m_currentFont != QFont() && !emoji.isCustom() && !m_showUnsupportedEmojis && !KUnicode::unicodeSupportedByFont(emoji.unicode(), m_currentFont)) {
         return false;
     }
     searchFilter = nameContainsSearch(emoji);

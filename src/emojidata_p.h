@@ -39,7 +39,7 @@ public:
     QString name;
     QString fallbackName;
     QStringList altNames;
-    Categories::Category category;
+    Categories::Id category;
 };
 
 class EmojiData : public QObject
@@ -139,14 +139,15 @@ public:
      *
      * The source \c QUrl and name must be registered before they will be recognized.
      *
-     * \param source The \c QUrl of the image containing the custom emoji. This must
-     * be a local file.
+     * \param source The \c QUrl of the image containing the custom emoji. Any URL
+     * is accepted, it is up to the client to be able to load it, e.g. using an image
+     * provider. Local files have to be images.
      * \param name The name of the custom emoji as a \c QString.
      *
      * \warning Custom Emojis must not share a name with any existing emoji. If they do
      * there will be a clash.
      */
-    bool registerCustomEmoji(const QUrl &source, const QString &name);
+    bool registerCustomEmoji(const QUrl &source, const QString &name, Categories::Id category);
 
     /*!
      * \brief Unregister a custom emoji.
@@ -160,6 +161,11 @@ public:
      */
     bool unregisterCustomEmoji(const QString &name);
 
+    /*!
+     * \brief Whether the given \c QUrl can be used as the source of a custom emoji.
+     */
+    bool validCustomSource(const QUrl &source);
+
 Q_SIGNALS:
     /*!
      * \brief Emitted whenever loading changes.
@@ -172,11 +178,6 @@ Q_SIGNALS:
      * \brief Emitted whenever emoji data is added.
      */
     void emojisAdded(QStringList addedEmojis);
-
-    /*!
-     * \brief Emitted whenever emoji data is removed.
-     */
-    void emojisRemoved(QStringList removedEmojis);
 
     /*!
      * \brief Emitted whenever the emoji is history is changed.
@@ -193,8 +194,5 @@ private:
 
     void load();
     void loadDict(const QString &path);
-    void loadCustom();
-
-    bool validCustomSource(const QUrl &source);
 };
 }

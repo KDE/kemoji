@@ -216,12 +216,6 @@ Kirigami.ScrollablePage {
                     window.showPassiveNotification(KI18n.i18n("%1 copied to the clipboard", emojiMenu.emoji.name));
                 }
             }
-            QQC2.MenuItem {
-                visible: emojiMenu.emoji.category == KEmoji.Categories.Custom
-                icon.name: "delete"
-                text: KI18n.i18nc("@item:inmenu", "Remove custom emoji")
-                onClicked: KEmoji.Dict.unregisterCustomEmoji(emojiMenu.emoji);
-            }
         }
     }
 

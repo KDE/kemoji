@@ -8,8 +8,9 @@ ecm_add_qml_module(KEmojiPlugin URI org.kde.kemoji GENERATE_PLUGIN_SOURCE
         SubEmojiPopup.qml
         CategoryMenuItem.qml
     SOURCES
-        quickdict.h
+        quickcategories.h
         categoryattached.cpp
+        dictforeign.h
         toneattached.cpp
 )
 

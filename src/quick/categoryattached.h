@@ -64,7 +64,7 @@ class CategoryAttached : public QObject
      *
      * \sa KEmoji::Categories::Category
      */
-    Q_PROPERTY(KEmoji::Categories::Category category READ category WRITE setCategory NOTIFY categoryChanged FINAL)
+    Q_PROPERTY(KEmoji::Categories::Id category READ category WRITE setCategory NOTIFY categoryChanged FINAL)
 
     /*!
      * \property CategoryAttached::name
@@ -81,8 +81,8 @@ class CategoryAttached : public QObject
 public:
     explicit CategoryAttached(QObject *parent = nullptr);
 
-    KEmoji::Categories::Category category() const;
-    void setCategory(KEmoji::Categories::Category category);
+    KEmoji::Categories::Id category() const;
+    void setCategory(KEmoji::Categories::Id category);
     QString name() const;
     QString iconName() const;
 
@@ -92,5 +92,5 @@ Q_SIGNALS:
     void categoryChanged();
 
 private:
-    KEmoji::Categories::Category m_category = KEmoji::Categories::None;
+    KEmoji::Categories::Id m_category = KEmoji::Categories::None;
 };

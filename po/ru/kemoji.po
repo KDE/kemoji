@@ -1,0 +1,142 @@
+# Translation of kemoji into Russian.
+# This file is distributed under the same license as the kemoji package.
+# Alexander Yavorsky <kekcuha@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kemoji\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-27 10:34+0000\n"
+"PO-Revision-Date: 2026-11-29 07:55+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
+"Language-Team: Russian <kde-russian@lists.kde.ru>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#: category.cpp:13
+#, kde-format
+msgctxt "Emoji Category"
+msgid "All"
+msgstr "Все"
+
+#: category.cpp:15
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Recent"
+msgstr "Недавно использованные"
+
+#: category.cpp:17
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Favorite"
+msgstr "Избранное"
+
+#: category.cpp:19
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Custom"
+msgstr "Нестандартные"
+
+#: category.cpp:21
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Smileys and Emotion"
+msgstr "Смайлы и эмоции"
+
+#: category.cpp:23
+#, kde-format
+msgctxt "Emoji Category"
+msgid "People and Body"
+msgstr "Люди и тело"
+
+#: category.cpp:25
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Animals and Nature"
+msgstr "Животные и природа"
+
+#: category.cpp:27
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Food and Drink"
+msgstr "Еда и напитки"
+
+#: category.cpp:29
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Travel and Places"
+msgstr "Путешествия и места"
+
+#: category.cpp:31
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Activities"
+msgstr "Виды деятельности"
+
+#: category.cpp:33
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Objects"
+msgstr "Объекты"
+
+#: category.cpp:35
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Symbols"
+msgstr "Символы"
+
+#: category.cpp:37
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Flags"
+msgstr "Флаги"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No recent Emojis"
+msgstr "Нет недавних эмодзи"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No favorite Emojis"
+msgstr "Нет избранных эмодзи"
+
+#: tones.cpp:16
+#, kde-format
+msgctxt "Emoji with a neutral skin tone"
+msgid "Neutral"
+msgstr "Нейтральный"
+
+#: tones.cpp:18
+#, kde-format
+msgctxt "Emoji with a light skin tone"
+msgid "Light"
+msgstr "Светлый"
+
+#: tones.cpp:20
+#, kde-format
+msgctxt "Emoji with a medium-light skin tone"
+msgid "Medium-Light"
+msgstr "Умеренно светлый"
+
+#: tones.cpp:22
+#, kde-format
+msgctxt "Emoji with a medium skin tone"
+msgid "Medium"
+msgstr "Средний"
+
+#: tones.cpp:24
+#, kde-format
+msgctxt "Emoji with a medium-dark skin tone"
+msgid "Medium-Dark"
+msgstr "Умеренно тёмный"
+
+#: tones.cpp:26
+#, kde-format
+msgctxt "Emoji with a dark skin tone"
+msgid "Dark"
+msgstr "Тёмный"

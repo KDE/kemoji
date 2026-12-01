@@ -1,0 +1,143 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kemoji package.
+#
+# SPDX-FileCopyrightText: 2026 Matjaž Jeran <matjaz.jeran@amis.net>
+msgid ""
+msgstr ""
+"Project-Id-Version: kemoji\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-27 10:34+0000\n"
+"PO-Revision-Date: 2026-11-30 18:56+0100\n"
+"Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
+"Language-Team: Slovenian <lugos-slo@lugos.si>\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: category.cpp:13
+#, kde-format
+msgctxt "Emoji Category"
+msgid "All"
+msgstr "Vsi"
+
+#: category.cpp:15
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Recent"
+msgstr "Nedavni"
+
+#: category.cpp:17
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Favorite"
+msgstr "Priljubljeni"
+
+#: category.cpp:19
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Custom"
+msgstr "Po meri"
+
+#: category.cpp:21
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Smileys and Emotion"
+msgstr "Smeškoti in čustvenčki"
+
+#: category.cpp:23
+#, kde-format
+msgctxt "Emoji Category"
+msgid "People and Body"
+msgstr "Ljudje in telo"
+
+#: category.cpp:25
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Animals and Nature"
+msgstr "Živali in narava"
+
+#: category.cpp:27
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Food and Drink"
+msgstr "Hrana in pijača"
+
+#: category.cpp:29
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Travel and Places"
+msgstr "Potovanja in kraji"
+
+#: category.cpp:31
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Activities"
+msgstr "Dejavnosti"
+
+#: category.cpp:33
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Objects"
+msgstr "Objekti"
+
+#: category.cpp:35
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Symbols"
+msgstr "Simboli"
+
+#: category.cpp:37
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Flags"
+msgstr "Zastave"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No recent Emojis"
+msgstr "Ni nedavnih čustvenčkov"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No favorite Emojis"
+msgstr "Ni priljubljenih čustvenčkov"
+
+#: tones.cpp:16
+#, kde-format
+msgctxt "Emoji with a neutral skin tone"
+msgid "Neutral"
+msgstr "Nevtralni"
+
+#: tones.cpp:18
+#, kde-format
+msgctxt "Emoji with a light skin tone"
+msgid "Light"
+msgstr "Svetli"
+
+#: tones.cpp:20
+#, kde-format
+msgctxt "Emoji with a medium-light skin tone"
+msgid "Medium-Light"
+msgstr "Srednje svetli"
+
+#: tones.cpp:22
+#, kde-format
+msgctxt "Emoji with a medium skin tone"
+msgid "Medium"
+msgstr "Srednji"
+
+#: tones.cpp:24
+#, kde-format
+msgctxt "Emoji with a medium-dark skin tone"
+msgid "Medium-Dark"
+msgstr "Srednje temni"
+
+#: tones.cpp:26
+#, kde-format
+msgctxt "Emoji with a dark skin tone"
+msgid "Dark"
+msgstr "Temni"

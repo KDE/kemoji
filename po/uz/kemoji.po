@@ -1,0 +1,143 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR This file is copyright:
+# This file is distributed under the same license as the kemoji package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: kemoji\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-27 10:34+0000\n"
+"PO-Revision-Date: 2026-12-06 21:45+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: category.cpp:13
+#, kde-format
+msgctxt "Emoji Category"
+msgid "All"
+msgstr "Barçasi"
+
+#: category.cpp:15
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Recent"
+msgstr "Yaqindagilar"
+
+#: category.cpp:17
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Favorite"
+msgstr "Sevimlilar"
+
+#: category.cpp:19
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Custom"
+msgstr "Maxsus"
+
+#: category.cpp:21
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Smileys and Emotion"
+msgstr "Kulgiçlar va his-tuyğular"
+
+#: category.cpp:23
+#, kde-format
+msgctxt "Emoji Category"
+msgid "People and Body"
+msgstr "Odamlar va tana"
+
+#: category.cpp:25
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Animals and Nature"
+msgstr "Hayvonlar va tabiat"
+
+#: category.cpp:27
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Food and Drink"
+msgstr "Taomlar va içimliklar"
+
+#: category.cpp:29
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Travel and Places"
+msgstr "Sayohat va joylar"
+
+#: category.cpp:31
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Activities"
+msgstr "Faoliyatlar"
+
+#: category.cpp:33
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Objects"
+msgstr "Buyumlar"
+
+#: category.cpp:35
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Symbols"
+msgstr "Belgilar"
+
+#: category.cpp:37
+#, kde-format
+msgctxt "Emoji Category"
+msgid "Flags"
+msgstr "Bayroqlar"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No recent Emojis"
+msgstr "Yaqinda işlatilgan emojilar yöq"
+
+#: quick/EmojiGrid.qml:106
+#, kde-format
+msgid "No favorite Emojis"
+msgstr "Sevimli emojilar yöq"
+
+#: tones.cpp:16
+#, kde-format
+msgctxt "Emoji with a neutral skin tone"
+msgid "Neutral"
+msgstr "Neytral"
+
+#: tones.cpp:18
+#, kde-format
+msgctxt "Emoji with a light skin tone"
+msgid "Light"
+msgstr "Oç"
+
+#: tones.cpp:20
+#, kde-format
+msgctxt "Emoji with a medium-light skin tone"
+msgid "Medium-Light"
+msgstr "Örtaça-oç"
+
+#: tones.cpp:22
+#, kde-format
+msgctxt "Emoji with a medium skin tone"
+msgid "Medium"
+msgstr "Örtaça"
+
+#: tones.cpp:24
+#, kde-format
+msgctxt "Emoji with a medium-dark skin tone"
+msgid "Medium-Dark"
+msgstr "Örtaça-töq"
+
+#: tones.cpp:26
+#, kde-format
+msgctxt "Emoji with a dark skin tone"
+msgid "Dark"
+msgstr "Töq"

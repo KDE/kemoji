@@ -50,6 +50,10 @@ class KEMOJI_EXPORT Dict : public QObject
 {
     Q_OBJECT
 
+    Q_PROPERTY(KEmoji::Group emojis READ emojis NOTIFY allEmojisChanged)
+    Q_PROPERTY(QList<KEmoji::Categories::Category> categories READ categories NOTIFY categoriesChanged)
+    Q_PROPERTY(QRangeModel *categoryModel READ categoryModel CONSTANT)
+
 public:
     static Dict &instance();
 
@@ -87,7 +91,7 @@ public:
      *
      * \sa KEmoji::Emoji, QFont
      */
-    [[nodiscard]] bool emojiSupportedByFont(const Emoji &emoji, const QFont &font) const;
+    Q_INVOKABLE [[nodiscard]] bool emojiSupportedByFont(const Emoji &emoji, const QFont &font) const;
 
     /*!
      * \brief Return the full list of \c KEmoji::Categories::Category in use.
@@ -112,7 +116,7 @@ public:
      *
      * \sa KEmoji::EmojiGroup, KEmoji::Categories::Category
      */
-    const Group categoryGroup(Categories::Category category) const;
+    Q_INVOKABLE const Group categoryGroup(Categories::Category category) const;
 
     /*!
      * \brief Whether the given \c KEmoji::Emoji is a recent emoji.
@@ -162,7 +166,7 @@ public:
      *
      * \sa KEmoji::Emoji
      */
-    void emojiUsed(const Emoji &emoji);
+    Q_INVOKABLE void emojiUsed(const Emoji &emoji);
 
     /*!
      * \brief Register a custom emoji.
@@ -189,16 +193,30 @@ public:
      * be valid as they are populated the protections only exist on \c KEmoji::Emoji
      * creation. The user must manage existing custom emoji instances.
      */
-    bool unregisterCustomEmoji(const QString &name);
+    Q_INVOKABLE bool unregisterCustomEmoji(const QString &name);
+
+    /*!
+     * \brief Unregister the custom emoji referred to by the given \c KEmoji::Emoji.
+     *
+     * Equivalent to calling unregisterCustomEmoji() with the emoji's name.
+     *
+     * \sa KEmoji::Emoji, unregisterCustomEmoji(const QString &)
+     */
+    Q_INVOKABLE bool unregisterCustomEmoji(const Emoji &emoji);
 
     /*!
      * \brief Clear the emoji usage history.
      *
      * This will leave recent and favorite emojis empty.
      */
-    void clearHistory();
+    Q_INVOKABLE void clearHistory();
 
 Q_SIGNALS:
+    /*!
+     * \brief Emitted whenever emojis are added or removed from the \c All category.
+     */
+    void allEmojisChanged();
+
     /*!
      * \brief Emitted whenever loading changes.
      *

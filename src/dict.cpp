@@ -28,6 +28,12 @@ Dict::Dict(QObject *parent)
     m_categoryModelAdapter.insertRow(m_categoryModelAdapter.rowCount(), Categories::Favorite);
     m_categoryModelAdapter.insertRow(m_categoryModelAdapter.rowCount(), Categories::All);
 
+    connect(this, &Dict::emojisChanged, this, [this](const auto &categories) {
+        if (categories.contains(Categories::All)) {
+            Q_EMIT allEmojisChanged();
+        }
+    });
+
     connect(&EmojiData::instance(), &EmojiData::loadingChanged, this, [this]() {
         if (!EmojiData::instance().loading()) {
             addEmojiToRecentFavorite(EmojiData::instance().recentEmojis());
@@ -228,6 +234,11 @@ bool Dict::unregisterCustomEmoji(const QString &name)
     }
     Q_EMIT emojisChanged({Categories::All, Categories::Custom});
     return true;
+}
+
+bool Dict::unregisterCustomEmoji(const Emoji &emoji)
+{
+    return unregisterCustomEmoji(emoji.name());
 }
 
 void Dict::clearHistory()

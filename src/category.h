@@ -22,19 +22,19 @@ namespace KEmoji::Categories
 {
 Q_NAMESPACE_EXPORT(KEMOJI_EXPORT)
 
-constexpr QString None = QString();
-constexpr QString All = QStringLiteral("all");
-constexpr QString Recent = QStringLiteral("recent");
-constexpr QString Favorite = QStringLiteral("favorite");
-constexpr QString Smileys = QStringLiteral("smiley");
-constexpr QString People = QStringLiteral("people");
-constexpr QString Animals = QStringLiteral("animals");
-constexpr QString Food = QStringLiteral("food");
-constexpr QString Travel = QStringLiteral("travel");
-constexpr QString Activities = QStringLiteral("activities");
-constexpr QString Objects = QStringLiteral("objects");
-constexpr QString Symbols = QStringLiteral("symbols");
-constexpr QString Flags = QStringLiteral("flags");
+extern KEMOJI_EXPORT const QString None;
+extern KEMOJI_EXPORT const QString All;
+extern KEMOJI_EXPORT const QString Recent;
+extern KEMOJI_EXPORT const QString Favorite;
+extern KEMOJI_EXPORT const QString Smileys;
+extern KEMOJI_EXPORT const QString People;
+extern KEMOJI_EXPORT const QString Animals;
+extern KEMOJI_EXPORT const QString Food;
+extern KEMOJI_EXPORT const QString Travel;
+extern KEMOJI_EXPORT const QString Activities;
+extern KEMOJI_EXPORT const QString Objects;
+extern KEMOJI_EXPORT const QString Symbols;
+extern KEMOJI_EXPORT const QString Flags;
 
 enum CategoryType {
     Emoji,

@@ -103,7 +103,7 @@ GridView {
 
         anchors.centerIn: parent
         width: parent.width - (Kirigami.Units.largeSpacing * 8)
-        text: currentCategory === KEmoji.Categories.Recent ? KI18n.i18n("No recent Emojis") : KI18n.i18n("No favorite Emojis")
+        text: currentCategory === KEmoji.Categories.Recent ? KI18n.i18ndc("kemoji", "@info", "No recent Emojis") : KI18n.i18ndc("kemoji", "@info", "No favorite Emojis")
         visible: root.count === 0 && (currentCategory === KEmoji.Categories.Recent || currentCategory === KEmoji.Categories.Favorite)
     }
 }

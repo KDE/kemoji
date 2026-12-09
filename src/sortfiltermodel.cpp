@@ -67,10 +67,11 @@ QString SortFilterModel::searchText() const
 
 void SortFilterModel::setSearchText(const QString &searchText)
 {
-    if (searchText == m_searchText) {
+    const auto trimmed = searchText.trimmed();
+    if (trimmed == m_searchText) {
         return;
     }
-    m_searchText = searchText.trimmed();
+    m_searchText = trimmed;
     m_searchTextParts.clear();
     std::ranges::copy(QStringTokenizer(m_searchText, ' '_L1, Qt::SkipEmptyParts), std::back_inserter(m_searchTextParts));
     if (m_sortConditions.testFlag(SortCondition::SearchChange)) {

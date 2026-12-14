@@ -146,19 +146,23 @@ void SortFilterModel::setCurrentFont(const QFont &currentFont)
 
 bool SortFilterModel::lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const
 {
-    int result = isRecentMatch(source_left, source_right);
-    if (m_currentCategory == Categories::Recent && result != 0) {
-        return result > 0;
+    if (m_currentCategory == Categories::Recent) {
+        const auto result = isRecentMatch(source_left, source_right);
+        if (result != 0) {
+            return result > 0;
+        }
     }
 
-    result = isFavoriteMatch(source_left, source_right);
-    if (m_currentCategory == Categories::Favorite && result != 0) {
-        return result > 0;
+    if (m_currentCategory == Categories::Favorite) {
+        const auto result = isFavoriteMatch(source_left, source_right);
+        if (result != 0) {
+            return result > 0;
+        }
     }
 
     const auto leftEmoji = source_left.data(Model::EmojiRole).view<Emoji>();
     const auto rightEmoji = source_right.data(Model::EmojiRole).view<Emoji>();
-    result = exactNameMatch(leftEmoji, rightEmoji);
+    auto result = exactNameMatch(leftEmoji, rightEmoji);
     if (result != 0) {
         return result > 0;
     }

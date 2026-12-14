@@ -88,6 +88,12 @@ public:
      */
     QHash<int, QByteArray> roleNames() const override;
 
+    /*!
+     * \brief The \c KEmoji::Emoji at the given row, or an invalid \c KEmoji::Emoji if
+     * the row is out of range.
+     */
+    [[nodiscard]] Emoji emojiAt(int row) const;
+
 Q_SIGNALS:
     void emojisChanged();
 

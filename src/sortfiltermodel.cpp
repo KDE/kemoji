@@ -156,8 +156,8 @@ bool SortFilterModel::lessThan(const QModelIndex &source_left, const QModelIndex
         return result > 0;
     }
 
-    const auto leftEmoji = source_left.data(Model::EmojiRole).view<Emoji>();
-    const auto rightEmoji = source_right.data(Model::EmojiRole).view<Emoji>();
+    const auto leftEmoji = emojiForSourceIndex(source_left);
+    const auto rightEmoji = emojiForSourceIndex(source_right);
     result = exactNameMatch(leftEmoji, rightEmoji);
     if (result != 0) {
         return result > 0;
@@ -179,6 +179,7 @@ bool SortFilterModel::filterAcceptsRow(int source_row, const QModelIndex &source
     bool toneFilter = false;
 
     const auto idx = sourceModel()->index(source_row, 0, source_parent);
+    const auto emoji = emojiForSourceIndex(idx);
 
     // First if the category is Recent accept based on whether the emoji is a recent emoji, then favorite.
     if (m_currentCategory == Categories::Recent) {
@@ -186,10 +187,9 @@ bool SortFilterModel::filterAcceptsRow(int source_row, const QModelIndex &source
     } else if (m_currentCategory == Categories::Favorite) {
         categoryFilter = idx.data(Model::IsFavoriteRole).toBool();
     } else {
-        categoryFilter = m_currentCategory == Categories::All || idx.data(Model::EmojiRole).view<Emoji>().category() == m_currentCategory;
+        categoryFilter = m_currentCategory == Categories::All || emoji.category() == m_currentCategory;
     }
 
-    const auto emoji = idx.data(Model::EmojiRole).view<Emoji>();
     if (emoji.category() != Categories::Custom && !m_showUnsupportedEmojis && !KUnicode::unicodeSupportedByFont(emoji.unicode(), m_currentFont)
         && m_currentFont != QFont()) {
         return false;
@@ -201,6 +201,13 @@ bool SortFilterModel::filterAcceptsRow(int source_row, const QModelIndex &source
     toneFilter = tones.length() == 1 && ((family.isEmpty() && tones.contains(Tones::Neutral)) || tones.contains(m_toneFilter));
 
     return categoryFilter && searchFilter && (toneFilter || m_currentCategory == Categories::Recent || m_currentCategory == Categories::Favorite);
+}
+
+Emoji SortFilterModel::emojiForSourceIndex(const QModelIndex &sourceIndex) const
+{
+    const auto model = qobject_cast<const Model *>(sourceIndex.model());
+    Q_ASSERT(model);
+    return model->emojiAt(sourceIndex.row());
 }
 
 bool SortFilterModel::nameContainsSearch(const Emoji &emoji) const

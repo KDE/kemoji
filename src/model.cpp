@@ -75,6 +75,14 @@ int Model::rowCount(const QModelIndex &parent) const
     return parent.isValid() ? 0 : m_emojis.size();
 }
 
+Emoji Model::emojiAt(int row) const
+{
+    if (row < 0 || row >= m_emojis.size()) {
+        return {};
+    }
+    return m_emojis.at(row);
+}
+
 QHash<int, QByteArray> Model::roleNames() const
 {
     return {

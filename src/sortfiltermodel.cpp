@@ -146,6 +146,10 @@ void SortFilterModel::setCurrentFont(const QFont &currentFont)
 
 bool SortFilterModel::lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const
 {
+    if (m_searchText.isEmpty() && m_currentCategory != Categories::Recent && m_currentCategory != Categories::Favorite) {
+        return source_left.row() < source_right.row();
+    }
+
     int result = isRecentMatch(source_left, source_right);
     if (m_currentCategory == Categories::Recent && result != 0) {
         return result > 0;

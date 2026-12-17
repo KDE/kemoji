@@ -181,7 +181,7 @@ void EmojiData::load()
 
     // We load in reverse order, because we want to preserve the order in en.dict.
     // en.dict almost always gives complete set of data.
-    std::ranges::for_each(dicts, [this](const QString &path) {
+    std::ranges::for_each(std::views::reverse(dicts), [this](const QString &path) {
         loadDict(path);
     });
 }

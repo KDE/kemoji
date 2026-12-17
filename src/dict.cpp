@@ -92,7 +92,9 @@ void Dict::addEmojisToCategories(QStringList emojis)
         }
         if (m_variantGroups.contains(tonelessEmoji.id())) {
             auto &group = m_variantGroups[tonelessEmoji.id()];
-            group.add(emoji);
+            if (!group.contains(emoji)) {
+                group.add(emoji);
+            }
         } else {
             Group group;
             group.add(tonelessEmoji);

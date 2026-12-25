@@ -75,7 +75,7 @@ if (BUILD_TESTING)
 endif()
 
 if(KEMOJI_BUILD_EXAMPLES)
-    find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED Gui QuickControls2 Widgets)
+    find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED QuickControls2 Widgets)
     find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Config CoreAddons WindowSystem)
 
     if(NOT ANDROID AND NOT WIN32)

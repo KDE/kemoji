@@ -2,140 +2,142 @@
 # German translation for kemoji.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the kemoji package.
+# SPDX-FileCopyrightText: 2026 Alois Spitzbart <spitz234@hotmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kemoji\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 10:34+0000\n"
-"PO-Revision-Date: 2026-11-29 01:03+0100\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2026-12-29 10:59+0100\n"
+"Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: category.cpp:13
 #, kde-format
 msgctxt "Emoji Category"
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: category.cpp:15
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Recent"
-msgstr ""
+msgstr "Zuletzt verwendet"
 
 #: category.cpp:17
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Favorite"
-msgstr ""
+msgstr "Favoriten"
 
 #: category.cpp:19
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Custom"
-msgstr ""
+msgstr "Benutzerdefiniert"
 
 #: category.cpp:21
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Smileys and Emotion"
-msgstr ""
+msgstr "Smileys und Emotionen"
 
 #: category.cpp:23
 #, kde-format
 msgctxt "Emoji Category"
 msgid "People and Body"
-msgstr ""
+msgstr "Menschen und Körper"
 
 #: category.cpp:25
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Animals and Nature"
-msgstr ""
+msgstr "Tiere und Natur"
 
 #: category.cpp:27
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Food and Drink"
-msgstr ""
+msgstr "Essen und Trinken"
 
 #: category.cpp:29
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Travel and Places"
-msgstr ""
+msgstr "Reisen und Orte"
 
 #: category.cpp:31
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitäten"
 
 #: category.cpp:33
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Objects"
-msgstr ""
+msgstr "Objekte"
 
 #: category.cpp:35
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Symbols"
-msgstr ""
+msgstr "Symbole"
 
 #: category.cpp:37
 #, kde-format
 msgctxt "Emoji Category"
 msgid "Flags"
-msgstr ""
+msgstr "Flaggen"
 
 #: quick/EmojiGrid.qml:106
 #, kde-format
 msgid "No recent Emojis"
-msgstr ""
+msgstr "Keine kürzlich verwendeten Emojis"
 
 #: quick/EmojiGrid.qml:106
 #, kde-format
 msgid "No favorite Emojis"
-msgstr ""
+msgstr "Keine favorisierten Emojis"
 
 #: tones.cpp:16
 #, kde-format
 msgctxt "Emoji with a neutral skin tone"
 msgid "Neutral"
-msgstr ""
+msgstr "Neutral"
 
 #: tones.cpp:18
 #, kde-format
 msgctxt "Emoji with a light skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Hell"
 
 #: tones.cpp:20
 #, kde-format
 msgctxt "Emoji with a medium-light skin tone"
 msgid "Medium-Light"
-msgstr ""
+msgstr "Halbhell"
 
 #: tones.cpp:22
 #, kde-format
 msgctxt "Emoji with a medium skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Mittel"
 
 #: tones.cpp:24
 #, kde-format
 msgctxt "Emoji with a medium-dark skin tone"
 msgid "Medium-Dark"
-msgstr ""
+msgstr "Halbdunkel"
 
 #: tones.cpp:26
 #, kde-format
 msgctxt "Emoji with a dark skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Dunkel"
